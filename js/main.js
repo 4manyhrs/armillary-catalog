@@ -11,17 +11,17 @@
 
  const SVGs = {
 
-  /* PANEL + GLOW */
+  /* PANEL + GLOW 
   panel: `<img src="https://4manyhrs.github.io/armillary-catalog/Beat%20Panel.svg" class="svg-panel">`,
   glow: `<img src="https://4manyhrs.github.io/armillary-catalog/Beat%20Panel%20Glow.svg" class="svg-glow">`,
 
-  /* BIG ICONS (48×48) */
+  /* BIG ICONS (48×48) 
   play: `<img src="https://4manyhrs.github.io/armillary-catalog/Play.svg" class="svg-icon big-icon">`,
   pause: `<img src="https://4manyhrs.github.io/armillary-catalog/Pause.svg" class="svg-icon big-icon">`,
   fav: `<img src="https://4manyhrs.github.io/armillary-catalog/Favorite.svg" class="svg-icon big-icon">`,
   unfav: `<img src="https://4manyhrs.github.io/armillary-catalog/Unfavorite.svg" class="svg-icon big-icon">`,
 
-  /* STANDARD ICONS (40×40) */
+  /* STANDARD ICONS (40×40) 
   eye: `<img src="https://4manyhrs.github.io/armillary-catalog/Eye.svg" class="svg-icon">`,
   flame: `<img src="https://4manyhrs.github.io/armillary-catalog/Flame.svg" class="svg-icon">`,
   send: `<img src="https://4manyhrs.github.io/armillary-catalog/Send.svg" class="svg-icon">`,
@@ -45,7 +45,7 @@
   unlocked: `<img src="https://4manyhrs.github.io/armillary-catalog/Unlocked.svg" class="svg-icon">`,
   upload: `<img src="https://4manyhrs.github.io/armillary-catalog/Upload.svg" class="svg-icon">`,
   volume: `<img src="https://4manyhrs.github.io/armillary-catalog/Volume.svg" class="svg-icon">`
-};
+};*/
 
 
 // FIXED: Variable renamed to supabaseClient to prevent "Cannot access before initialization" errors
