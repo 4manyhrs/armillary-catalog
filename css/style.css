@@ -47,8 +47,7 @@
   button:hover {
     opacity: 0.9;
   }
-/* NEW BEAT CARD DESIGN TESTING STARTS HERE 
-
+/* NEW BEAT CARD DESIGN TESTING STARTS HERE */
 .beat-card {
   position: relative;
   width: 100%;
@@ -86,10 +85,9 @@
   opacity: 0.18;
   filter: blur(2px);
 
-  /* FIX: prevent color blending 
+   /*FIX: prevent color blending*/
   mix-blend-mode: normal;
 }
-*/
 
 /* Content ABOVE everything */
 .beat-left,
