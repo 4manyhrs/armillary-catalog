@@ -47,7 +47,7 @@
   button:hover {
     opacity: 0.9;
   }
-/* NEW BEAT CARD DESIGN TESTING STARTS HERE */
+/* NEW BEAT CARD DESIGN TESTING STARTS HERE 
 .beat-card {
   position: relative;
   width: 100%;
@@ -56,12 +56,12 @@
   padding: 26px 28px;
   border-radius: 22px;
   overflow: hidden;
-
+*/
   /* FIX: remove panel-color so glow stops tinting */
   background: #000; 
 }
 
-/* PANEL + GLOW */
+/* PANEL + GLOW 
 .svg-panel,
 .svg-glow {
   position: absolute;
@@ -72,15 +72,15 @@
   pointer-events: none;
 }
 
-/* Panel BELOW glow */
+ Panel BELOW glow 
 .svg-panel {
   z-index: 0;
 }
 
-/* Glow ABOVE panel but BELOW content */
+ Glow ABOVE panel but BELOW content
 .svg-glow {
   z-index: 1;
-
+/*
   /* FIX: subtle, neutral glow */
   opacity: 0.18;
   filter: blur(2px);
@@ -99,11 +99,12 @@
 }
 
 
-/* Stat icons (40×40 standard) */
+/* Stat icons (40×40 standard) 
 .stat svg {
   width: 40px;
   height: 40px;
 }
+*/
 
   
 .beat-list {
