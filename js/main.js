@@ -9,7 +9,7 @@
 
 // Svg Construct 
 
- const SVGs = {
+ /*const SVGs = {
 
   /* PANEL + GLOW 
   panel: `<img src="https://4manyhrs.github.io/armillary-catalog/Beat%20Panel.svg" class="svg-panel">`,
