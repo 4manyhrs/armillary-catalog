@@ -56,12 +56,13 @@
   padding: 26px 28px;
   border-radius: 22px;
   overflow: hidden;
-*/
-  /* FIX: remove panel-color so glow stops tinting */
+
+   FIX: remove panel-color so glow stops tinting 
   background: #000; 
 }
 
-/* PANEL + GLOW 
+
+-- PANEL + GLOW 
 .svg-panel,
 .svg-glow {
   position: absolute;
@@ -80,7 +81,7 @@
  Glow ABOVE panel but BELOW content
 .svg-glow {
   z-index: 1;
-/*
+
   /* FIX: subtle, neutral glow */
   opacity: 0.18;
   filter: blur(2px);
@@ -557,7 +558,7 @@
   transform: translateY(-50%);
   width: clamp(32px, 4vw, 42px);
   height: clamp(32px, 4vw, 42px);
-  font-size: clamp(12px, 1.4vw, 16px) /*Arrow Size*/
+  font-size: clamp(12px, 1.4vw, 16px); /*Arrow Size*/
   border-radius: 50%;
   background: rgba(0,0,0,0.55);
   color: #ff8c00;
