@@ -264,14 +264,20 @@ function initCustomPlayers() {
 });
 
 
-    audio.addEventListener("loadedmetadata", () => {
+   audio.addEventListener("loadedmetadata", () => {
       durationEl.textContent = formatTime(audio.duration);
     });
 
     audio.addEventListener("timeupdate", () => {
-      audio.addEventListener("ended", () => {
-  handleTrackEnd(player);
-});
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      seek.value = (audio.currentTime / audio.duration) * 100;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener("ended", () => {
+      playBtn.textContent = "▶";
+      handleTrackEnd(card);
+    });
 
       seek.value = (audio.currentTime / audio.duration) * 100;
       currentTimeEl.textContent = formatTime(audio.currentTime);
