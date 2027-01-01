@@ -56,6 +56,14 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 // FIXED: Uses the explicit window object reference to guarantee the CDN library maps correctly
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+function escapeHtml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 async function submitBeat() {
   const pass = prompt("Enter upload password:");
   if (pass !== "444four") {
@@ -118,7 +126,9 @@ async function submitBeat() {
       document.getElementById("artist").value = "";
       document.getElementById("mood").value = "";
       document.getElementById("genre").value = "";
-      fetchAndDisplayBeats(); // Refresh the grid view
+      currentPage = 1;
+      await fetchAndDisplayBeats(); // Refresh the grid view
+      
     } else {
       console.error("Database Error:", dbError.message);
       document.getElementById("uploadStatus").innerText = "Database save failed. Check console.";
@@ -195,7 +205,15 @@ window.addEventListener('DOMContentLoaded', fetchAndDisplayBeats);
   try {
     const start = (currentPage - 1) * beatsPerPage;
     const end = start + beatsPerPage - 1;
-    
+
+    if (!list) return;
+
+  if (!supabaseClient) {
+    list.innerHTML = `<p>Supabase SDK did not load. Check your script order.</p>`;
+    return;
+  }
+
+  list.innerHTML = `<p>Loading beats from Supabase…</p>`;
     // 🔥 Server-side pagination
     const { data: beats, error, count } = await supabaseClient
       .from('beats')
@@ -527,14 +545,14 @@ function renderPage() {
 }
 
     function updatePaginationUI() {
-  const totalPages = Math.ceil(totalBeats / beatsPerPage);
+  const totalPages = Math.max(1, Math.ceil(totalBeats / beatsPerPage));
 
 
   document.getElementById("pageInfo").textContent =
     `Page ${currentPage} of ${totalPages}`;
 
-  document.getElementById("prevPage").disabled = currentPage === 1;
-  document.getElementById("nextPage").disabled = currentPage === totalPages;
+  document.getElementById("prevPage").disabled = currentPage <= 1;
+  document.getElementById("nextPage").disabled = currentPage >= totalPages;
 }
 
 document.getElementById("prevPage").addEventListener("click", () => {
